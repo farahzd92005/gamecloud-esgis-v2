@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GameCloud ESGIS</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>GameCloud ESGIS</h1>
+    <p>Plateforme de jeux DevOps</p>
+  </header>
+  <main>
+    <section id="games">
+      <h2>Jeux</h2>
+      <div class="card-grid">
+        <div class="card" onclick="location.href='/api/quiz/questions'"><h3>Quiz DevOps</h3><p>Testez vos connaissances</p></div>
+        <div class="card" onclick="location.href='/api/memory/decks'"><h3>Memory</h3><p>Retrouvez les paires</p></div>
+        <div class="card" onclick="location.href='/api/pendu/start'"><h3>Pendu</h3><p>Devinez le mot</p></div>
+        <div class="card" onclick="location.href='/api/puissance4/start'"><h3>Puissance 4</h3><p>Affrontez l'IA</p></div>
+      </div>
+    </section>
+    <section id="leaderboard">
+      <h2>Classement</h2>
+      <div id="scores-list">Chargement...</div>
+    </section>
+    <section id="devops">
+      <h2>DevOps Features</h2>
+      <ul>
+        <li>CI/CD (GitHub Actions)</li>
+        <li>Ingress NGINX + TLS</li>
+        <li>Network Policies (Calico)</li>
+        <li>Sealed Secrets</li>
+        <li>Pod Security (non-root, readOnly FS)</li>
+        <li>Trivy Scanning</li>
+        <li>Helm Charts</li>
+        <li>Prometheus + Grafana</li>
+        <li>RBAC (devops / developer)</li>
+        <li>cert-manager + HTTPS</li>
+      </ul>
+    </section>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>

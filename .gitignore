@@ -1,0 +1,7 @@
+*.pyc
+__pycache__/
+.env
+k8s/01-secrets.yaml
+*.log
+node_modules/
+.vs/

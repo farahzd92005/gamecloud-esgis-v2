@@ -1,0 +1,1 @@
+apiVersion: v1 items: - apiVersion: apps/v1   kind: Deployment   metadata:     annotations:       deployment.kubernetes.io/revision: "3"
