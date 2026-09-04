@@ -1,46 +1,57 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="fr">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>GameCloud ESGIS</title>
-  <link rel="stylesheet" href="style.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GameCloud ESGIS</title>
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <header>
-    <h1>GameCloud ESGIS</h1>
-    <p>Plateforme de jeux DevOps</p>
-  </header>
-  <main>
-    <section id="games">
-      <h2>Jeux</h2>
-      <div class="card-grid">
-        <div class="card" onclick="location.href='/api/quiz/questions'"><h3>Quiz DevOps</h3><p>Testez vos connaissances</p></div>
-        <div class="card" onclick="location.href='/api/memory/decks'"><h3>Memory</h3><p>Retrouvez les paires</p></div>
-        <div class="card" onclick="location.href='/api/pendu/start'"><h3>Pendu</h3><p>Devinez le mot</p></div>
-        <div class="card" onclick="location.href='/api/puissance4/start'"><h3>Puissance 4</h3><p>Affrontez l'IA</p></div>
-      </div>
-    </section>
-    <section id="leaderboard">
-      <h2>Classement</h2>
-      <div id="scores-list">Chargement...</div>
-    </section>
-    <section id="devops">
-      <h2>DevOps Features</h2>
-      <ul>
-        <li>CI/CD (GitHub Actions)</li>
-        <li>Ingress NGINX + TLS</li>
-        <li>Network Policies (Calico)</li>
-        <li>Sealed Secrets</li>
-        <li>Pod Security (non-root, readOnly FS)</li>
-        <li>Trivy Scanning</li>
-        <li>Helm Charts</li>
-        <li>Prometheus + Grafana</li>
-        <li>RBAC (devops / developer)</li>
-        <li>cert-manager + HTTPS</li>
-      </ul>
-    </section>
-  </main>
-  <script src="app.js"></script>
+<header>
+  <h1>GameCloud ESGIS</h1>
+  <div id="userbar">
+    <input id="username" placeholder="Pseudo">
+    <input id="password" type="password" placeholder="Mot de passe">
+    <button id="btn-register">Creer un compte</button>
+    <button id="btn-login">Connexion</button>
+    <span id="authmsg"></span>
+  </div>
+</header>
+<main>
+  <section>
+    <h2>Jeux</h2>
+    <div class="grid">
+      <div class="card" data-game="quiz"><h3>Quiz DevOps</h3><p>Testez vos connaissances</p></div>
+      <div class="card" data-game="memory"><h3>Memory</h3><p>Retrouvez les paires</p></div>
+      <div class="card" data-game="pendu"><h3>Pendu</h3><p>Devinez le mot</p></div>
+      <div class="card" data-game="puissance4"><h3>Puissance 4</h3><p>Deux joueurs : rouge contre jaune</p></div>
+    </div>
+  </section>
+  <section id="game-section" hidden>
+    <h2 id="game-title"></h2>
+    <div id="game"></div>
+    <button id="btn-close">Fermer</button>
+  </section>
+  <section>
+    <h2>Classement</h2>
+    <div id="scores">Chargement...</div>
+  </section>
+  <section>
+    <h2>Features DevOps deployees</h2>
+    <ul>
+      <li>Pod Security Standards : baseline applique, restricted audite</li>
+      <li>RBAC : ServiceAccount dedie + Role / RoleBinding</li>
+      <li>ResourceQuota et LimitRange sur le namespace</li>
+      <li>HorizontalPodAutoscaler : frontend et quiz-api</li>
+      <li>PodDisruptionBudget : frontend et postgres</li>
+      <li>NetworkPolicy : 4 regles (deny-all par defaut)</li>
+      <li>Probes liveness et readiness sur tous les services</li>
+      <li>Requests et limits CPU / memoire sur chaque conteneur</li>
+      <li>ConfigMaps et Secrets pour la configuration</li>
+      <li>Job Kubernetes d initialisation du schema PostgreSQL</li>
+    </ul>
+  </section>
+</main>
+<script src="app.js"></script>
 </body>
 </html>

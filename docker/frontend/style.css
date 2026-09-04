@@ -15,3 +15,26 @@ ul { list-style:none; }
 ul li { padding:.5rem 0; border-bottom:1px solid #1e293b; }
 ul li::before { content:chr(10003)" "; color:#4ade80; }
 #scores-list { background:#1e293b; border-radius:8px; padding:1rem; min-height:60px; }
+/* --- Interfaces de jeu --- */
+#game { margin: 1rem 0; }
+#game button { margin: 3px; padding: 8px 12px; cursor: pointer; }
+.memory-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
+.tile { min-height: 70px; font-size: 0.8rem; white-space: normal; }
+.tile.open { background: #2d6cdf; color: #fff; }
+.keyboard { display: flex; flex-wrap: wrap; max-width: 480px; }
+.key { width: 34px; }
+.word { font-family: monospace; font-size: 1.6rem; letter-spacing: 2px; }
+.p4-grid { display: grid; grid-template-columns: repeat(7, 44px); gap: 4px; }
+.p4-cell { height: 44px; width: 44px; border-radius: 50%; background: #1b2233; border: 1px solid #3a4358; }
+.p4-cell.red { background: #e5484d; }
+.p4-cell.yellow { background: #f5d90a; }
+#scores table { border-collapse: collapse; }
+#scores th, #scores td { padding: 4px 14px; text-align: left; border-bottom: 1px solid #3a4358; }
+#userbar input { margin-right: 6px; padding: 6px; }
+
+/* --- Memory : pictogrammes --- */
+.tile { display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 90px; }
+.tile-back { font-size: 1.6rem; opacity: 0.6; }
+.tile-label { font-size: 0.7rem; margin-top: 4px; }
+.tile.found { outline: 2px solid #16a34a; }
+.learned { font-size: 0.85rem; margin-top: 10px; }

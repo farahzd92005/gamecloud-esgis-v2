@@ -1,1 +1,118 @@
-apiVersion: v1 items: - apiVersion: v1   kind: Service   metadata:     annotations:
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: postgres-service
+  namespace: gamecloud
+spec:
+  type: ClusterIP
+  selector:
+    app: postgres
+  ports:
+    - port: 5432
+      targetPort: 5432
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: redis-service
+  namespace: gamecloud
+spec:
+  type: ClusterIP
+  selector:
+    app: redis
+  ports:
+    - port: 6379
+      targetPort: 6379
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: auth-api
+  namespace: gamecloud
+spec:
+  type: ClusterIP
+  selector:
+    app: auth-api
+  ports:
+    - port: 5001
+      targetPort: 5001
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: quiz-api
+  namespace: gamecloud
+spec:
+  type: ClusterIP
+  selector:
+    app: quiz-api
+  ports:
+    - port: 3001
+      targetPort: 3001
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: memory-api
+  namespace: gamecloud
+spec:
+  type: ClusterIP
+  selector:
+    app: memory-api
+  ports:
+    - port: 3002
+      targetPort: 3002
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: pendu-api
+  namespace: gamecloud
+spec:
+  type: ClusterIP
+  selector:
+    app: pendu-api
+  ports:
+    - port: 5002
+      targetPort: 5002
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: puissance4-api
+  namespace: gamecloud
+spec:
+  type: ClusterIP
+  selector:
+    app: puissance4-api
+  ports:
+    - port: 5003
+      targetPort: 5003
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: score-api
+  namespace: gamecloud
+spec:
+  type: ClusterIP
+  selector:
+    app: score-api
+  ports:
+    - port: 3003
+      targetPort: 3003
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: frontend-service
+  namespace: gamecloud
+spec:
+  type: NodePort
+  selector:
+    app: frontend
+  ports:
+    - port: 8080
+      targetPort: 8080
+      nodePort: 30080

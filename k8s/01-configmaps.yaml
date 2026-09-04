@@ -1,1 +1,67 @@
-apiVersion: v1 items: - apiVersion: v1   data:     README: |       cert-manager - Gestion automatique des certificats TLS        Installation:         helm repo add jetstack https://charts.jetstack.io         helm install cert-manager jetstack/cert-manager -n cert-manager --create-namespace --set installCRDs=true        Exemple ClusterIssuer (Let's Encrypt):         apiVersion: cert-manager.io/v1         kind: ClusterIssuer         metadata:           name: letsencrypt-prod         spec:           acme:             server: https://acme-v02.api.letsencrypt.org/directory             email: admin@gamecloud.esgis.fr             privateKeySecretRef:               name: letsencrypt-prod             solvers:             - http01:                 ingress:                   class: nginx        Exemple Certificate:         apiVersion: cert-manager.io/v1         kind: Certificate         metadata:           name: gamecloud-tls         spec:           secretName: gamecloud-tls-secret           issuerRef:             name: letsencrypt-prod             kind: ClusterIssuer           dnsNames:           - gamecloud.esgis.fr   kind: ConfigMap   metadata:     annotations:
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: app-config
+  namespace: gamecloud
+data:
+  DB_HOST: postgres-service
+  DB_PORT: "5432"
+  REDIS_HOST: redis-service
+  REDIS_PORT: "6379"
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: nginx-config
+  namespace: gamecloud
+data:
+  nginx.conf: |
+    worker_processes auto;
+    pid /tmp/nginx.pid;
+    events {
+        worker_connections 1024;
+    }
+    http {
+        include       /etc/nginx/mime.types;
+        default_type  application/octet-stream;
+        sendfile      on;
+        keepalive_timeout 65;
+        access_log /dev/stdout;
+        error_log  /dev/stderr;
+        client_body_temp_path /tmp/nginx/client;
+        proxy_temp_path       /tmp/nginx/proxy;
+        fastcgi_temp_path     /tmp/nginx/fastcgi;
+        uwsgi_temp_path       /tmp/nginx/uwsgi;
+        scgi_temp_path        /tmp/nginx/scgi;
+        server {
+            listen 8080;
+            server_name _;
+            root /usr/share/nginx/html;
+            index index.html;
+            location ~* \.(html|js|css)$ {
+                add_header Cache-Control "no-cache, no-store, must-revalidate";
+                expires 0;
+            }
+            location /api/scores {
+                proxy_pass http://score-api:3003;
+            }
+            location /api/auth/ {
+                proxy_pass http://auth-api:5001;
+            }
+            location /api/quiz/ {
+                proxy_pass http://quiz-api:3001;
+            }
+            location /api/memory/ {
+                proxy_pass http://memory-api:3002;
+            }
+            location /api/pendu/ {
+                proxy_pass http://pendu-api:5002;
+            }
+            location /api/puissance4/ {
+                proxy_pass http://puissance4-api:5003;
+            }
+            location / {
+                try_files $uri $uri/ /index.html;
+            }
+        }
+    }
